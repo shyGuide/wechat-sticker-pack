@@ -1,0 +1,4 @@
+interface:
+  display_name: "微信表情包生成"
+  short_description: "根据素材生成微信静态表情、横幅、图标和封面图，并校验尺寸格式。"
+  default_prompt: "根据我提供的素材图，生成符合微信规格的静态表情包资源。"
