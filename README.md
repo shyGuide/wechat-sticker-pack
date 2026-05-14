@@ -1,15 +1,15 @@
-# shy-skills
+# 微信表情包生成Skill
 
-> 给 Agent 准备的创作工具箱。当前主打：一键把素材图做成微信静态表情包全套资源。
+> `wechat-sticker-pack`：给 Claude Code、Codex 等 Agent 使用的微信表情包生成Skill，一键把素材图做成微信静态表情包全套资源。
 
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-Skill-6B46C1?style=for-the-badge)
 ![Codex](https://img.shields.io/badge/Codex-Skill-111827?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Pillow](https://img.shields.io/badge/Pillow-Image%20Processing-F59E0B?style=for-the-badge)
 
-## wechat-sticker-pack
+## 微信表情包生成Skill
 
-`wechat-sticker-pack` 是一个面向 Claude Code、Codex 等终端 Agent 的微信静态表情包生成 Skill。
+`wechat-sticker-pack` 是一个面向 Claude Code、Codex 等终端 Agent 的微信表情包生成Skill，专注生成微信静态表情包资源。
 
 你只需要给它一张或多张素材图，再说一句想要的主题和数量，它会帮你把角色风格提炼出来，并交付一套更接近微信表情上架要求的完整资源。
 
@@ -94,7 +94,7 @@
 
 - 想把真人、宠物、IP 形象做成微信静态表情包
 - 想快速得到一套规格正确的表情资源
-- 想给 Claude Code / Codex 一个可复用的表情包生成流程
+- 想给 Claude Code / Codex 一个可复用的微信表情包生成Skill
 - 想减少反复手动裁切、压缩、校验尺寸的琐碎工作
 - 想把素材图扩展成更统一、更适合聊天场景的 Q 版表情
 
