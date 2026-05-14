@@ -58,8 +58,18 @@ def remove_border_key(img: Image.Image, threshold: int = 36) -> Image.Image:
     return img
 
 
-def save_png(img: Image.Image, output: Path) -> None:
-    img.save(output, format="PNG", optimize=True, compress_level=9)
+def save_png(img: Image.Image, output: Path, compress_level: int = 1, optimize: bool = False) -> None:
+    # PNG compression is lossless, but heavy optimization can create unnecessarily tiny
+    # files. Default to a light compression level so outputs stay crisp and not
+    # over-compressed; fall back to stronger compression only if the file is too large.
+    img.save(output, format="PNG", optimize=optimize, compress_level=compress_level)
+
+
+def save_png_under_limit(img: Image.Image, output: Path, max_kb: int) -> None:
+    for compress_level, optimize in [(1, False), (3, False), (6, False), (9, True)]:
+        save_png(img, output, compress_level=compress_level, optimize=optimize)
+        if output.stat().st_size < max_kb * 1024:
+            return
 
 
 def save_jpeg_under_limit(img: Image.Image, output: Path, max_kb: int) -> None:
@@ -83,19 +93,19 @@ def process(args: argparse.Namespace) -> Path:
     if args.transparent:
         img = remove_border_key(img, args.key_threshold) if args.remove_border_key else img
         output = output.with_suffix(".png")
-        save_png(img, output)
+        save_png_under_limit(img, output, spec["max_kb"])
     elif args.kind == "banner":
         img = flatten(img, tuple(args.background))
         if output.suffix.lower() not in {".jpg", ".jpeg", ".png"}:
             output = output.with_suffix(".jpg")
         if output.suffix.lower() == ".png":
-            save_png(img, output)
+            save_png_under_limit(img, output, spec["max_kb"])
         else:
             save_jpeg_under_limit(img, output, spec["max_kb"])
     else:
         img = flatten(img, tuple(args.background))
         output = output.with_suffix(".png")
-        save_png(img, output)
+        save_png_under_limit(img, output, spec["max_kb"])
 
     if output.stat().st_size >= spec["max_kb"] * 1024 and args.kind in {"sticker", "banner"}:
         output = output.with_suffix(".jpg")

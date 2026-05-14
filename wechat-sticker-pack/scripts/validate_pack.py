@@ -7,10 +7,10 @@ from PIL import Image
 
 
 RULES = {
-    "stickers": {"size": (240, 240), "max_kb": 500, "formats": {"PNG", "JPEG", "GIF"}, "required": False},
-    "banner": {"size": (750, 400), "max_kb": 500, "formats": {"PNG", "JPEG"}, "required": False, "opaque": True},
-    "icon": {"size": (50, 50), "max_kb": 100, "formats": {"PNG"}, "required": False},
-    "cover": {"size": (240, 240), "max_kb": 500, "formats": {"PNG"}, "required": False, "transparent": True},
+    "stickers": {"size": (240, 240), "max_kb": 500, "formats": {"PNG", "JPEG", "GIF"}, "required": True},
+    "banner": {"size": (750, 400), "max_kb": 500, "formats": {"PNG", "JPEG"}, "required": True, "opaque": True},
+    "icon": {"size": (50, 50), "max_kb": 100, "formats": {"PNG"}, "required": True},
+    "cover": {"size": (240, 240), "max_kb": 500, "formats": {"PNG"}, "required": True, "transparent": True},
 }
 
 
@@ -59,13 +59,14 @@ def iter_files(root: Path, section: str) -> list[Path]:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Validate WeChat static sticker-pack resources.")
     parser.add_argument("--root", required=True, help="Root directory containing stickers/banner/icon/cover subdirectories.")
+    parser.add_argument("--allow-missing", action="store_true", help="Allow missing resource categories when the user explicitly excluded them.")
     args = parser.parse_args()
 
     root = Path(args.root)
     overall = True
     for section, rule in RULES.items():
         files = iter_files(root, section)
-        if rule["required"] and not files:
+        if rule["required"] and not args.allow_missing and not files:
             overall = False
             print(f"{section}: missing")
             continue
