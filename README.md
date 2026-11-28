@@ -1,154 +1,116 @@
-# 微信表情包生成Skill
+# 微信表情包生成 Skill
 
-> `wechat-sticker-pack`：给 Claude Code、Codex 等 Agent 使用的微信表情包生成Skill，一键把素材图做成微信静态表情包全套资源。
+**wechat-sticker-pack** 是一个面向 Codex、Claude Code 等 Agent 的 AI 微信表情包生成 Skill。提供一张人物、宠物或角色参考图，就可以把它做成一组画风统一的微信静态表情，配上专辑横幅、聊天页图标和封面。
 
-![Claude Code](https://img.shields.io/badge/Claude%20Code-Skill-6B46C1?style=for-the-badge)
-![Codex](https://img.shields.io/badge/Codex-Skill-111827?style=for-the-badge)
-![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Pillow](https://img.shields.io/badge/Pillow-Image%20Processing-F59E0B?style=for-the-badge)
+*WeChat Sticker Pack Generator for creating static WeChat stickers from reference images.*
 
-## 微信表情包生成Skill
+可以先试做 **4 张**，看角色在不同动作和表情中是否还像同一个人，也可以直接指定想做的主题、张数和文案，完成整套素材。
 
-`wechat-sticker-pack` 是一个面向 Claude Code、Codex 等终端 Agent 的微信表情包生成Skill，专注生成微信静态表情包资源。
+## 作品展示
 
-你只需要给它一张或多张素材图，再说一句想要的主题和数量，它会帮你把角色风格提炼出来，并交付一套更接近微信表情上架要求的完整资源。
+### 海边卡通人设 · 情侣日常
 
-## 一句话安装
+黑色墨镜、碎花裙和棕色长发是角色的三个辨识点。从被摸头、眨眼比心到「收到」和「左思右想」，同一套角色设定对应了不同的聊天场景。海边落日横幅沿用角色配色和服装，作为整套表情的专辑画面。
 
-在 Claude Code、Codex 或其他支持安装 skills 的 Agent 里，直接对 Agent 说：
+![海边卡通人设微信表情专辑横幅，戴墨镜的角色在落日海滩挥手](docs/examples/seaside-banner.jpg)
 
-```text
-帮我安装这个 skill：https://github.com/shyGuide/wechat-sticker-pack
-```
+![海边卡通人设的 29 张微信静态表情，展示摸头、比心、收到等不同情绪和动作](docs/examples/seaside-preview.jpg)
 
-安装后可以这样用：
+单张原图 · [轻摸头](docs/examples/seaside-head-pat.png) · [眨眼比心](docs/examples/seaside-finger-heart.png)
 
-```text
-使用 wechat-sticker-pack，根据这张素材图做一套微信静态表情包，主题是情侣撒娇日常，生成 8 张表情图片。
-```
+### Q 版毒舌 · 第三弹
 
-即使你只说“生成 8 张表情图片”，它也会默认一起生成横幅、图标和封面图。只有你明确说“不需要横幅/图标/封面图”时，才会省略对应资源。
+这一组用红毛衣、丸子头和红耳饰固定角色形象。「问号」用探头和皱眉表现疑惑，「溜了溜了」用向前跑的姿势配合短气泡，适合用来接住日常聊天里的玩笑。
 
-## 它能做什么
+| 问号 | 溜了溜了 |
+| --- | --- |
+| ![Q 版毒舌微信表情原图，红毛衣角色探头并皱眉](docs/examples/chibi-question.jpg) | ![Q 版毒舌微信表情原图，红毛衣角色跑步并配有溜了溜了气泡](docs/examples/chibi-running.jpg) |
 
-### 从素材图提炼角色风格
+## 安装
 
-它会根据用户提供的素材图提取关键视觉特征，例如：
+### 让 Agent 安装
 
-- 人物、宠物或角色的发型、服装、配色、轮廓
-- 表情气质、常用道具、主题氛围
-- 适合做微信表情的 Q 版/贴纸风格设定
-
-如果用户没给素材图，它会先要求补充素材，不会凭空乱做。
-
-### 生成完整微信静态表情资源
-
-默认交付不只是几张表情图，而是一整套资源：
-
-| 资源 | 用途 | 规格 |
-| --- | --- | --- |
-| 静态表情 | 聊天中发送的表情图片 | `240x240`，小于 `500KB` |
-| 专辑横幅 | 表情专辑详情页顶部展示 | `750x400`，小于 `500KB` |
-| 聊天页图标 | 下载后展示在聊天页表情列表 | `50x50` PNG，小于 `100KB` |
-| 主页封面图 | 表情主页列表展示代表图 | `240x240` PNG，透明背景，小于 `500KB` |
-
-### 自动补齐默认需求
-
-用户没有说全也没关系：
-
-- 未提供主题：默认根据素材图自动提炼
-- 未提供数量：默认生成 `4` 张
-- 未特别排除：默认生成表情图、横幅、图标、封面图
-- 需要文字时：优先本地叠字，减少 AI 写错中文的概率
-
-### 清晰度优先，而不是盲目压缩
-
-微信有文件大小上限，但这不代表图片越小越好。
-
-这个 skill 的脚本会优先保留清晰度和细节：
-
-- 先用高质量或无损方式输出
-- 只有超过限制时才逐级压缩
-- 避免为了压成几十 KB 主动牺牲画质
-- 不拉伸、不压扁、不让元素变形
-
-### 统一、可读的命名方式
-
-表情图片默认使用：
+在支持 Agent Skills 的客户端里发送下面这句话。
 
 ```text
-序号_英文slug_中文主题.png
+帮我安装这个 Skill：https://github.com/shyGuide/wechat-sticker-pack
 ```
 
-例如：
+### 手动导入
 
-```text
-01_morning_早安.png
-04_thumbsup_点赞.png
-08_love_you_爱你.png
+下载或克隆整个仓库，再从客户端的技能入口导入 `wechat-sticker-pack` 目录。完整目录包含 [SKILL.md](SKILL.md)、配套脚本和素材规格。出图取决于当前 Agent 的图片生成能力，运行环境还需要支持本地文件访问、Python 和 [Pillow](requirements.txt)。
+
+```bash
+git clone https://github.com/shyGuide/wechat-sticker-pack.git
 ```
 
-这样既方便程序处理，也方便人一眼看懂。
+## 开始制作
 
-## 推荐使用场景
+### 用参考图试做 4 张
 
-- 想把真人、宠物、IP 形象做成微信静态表情包
-- 想快速得到一套规格正确的表情资源
-- 想给 Claude Code / Codex 一个可复用的微信表情包生成Skill
-- 想减少反复手动裁切、压缩、校验尺寸的琐碎工作
-- 想把素材图扩展成更统一、更适合聊天场景的 Q 版表情
+上传一张能看清角色的参考图，先用打招呼、回应、情绪和结束对话四种场景试一套。
 
-## 输出目录示例
+> 使用 `wechat-sticker-pack`，根据这张参考图做 4 张微信静态表情，分别是「早安」「收到」「无语」「晚安」。保留角色的发型、主色和标志性配饰，画面默认无字。
+
+### 按主题做一套
+
+手上有明确的使用场景时，可以直接交代要保留的角色细节、表情数量和动作方向。
+
+> 使用 `wechat-sticker-pack`，根据我上传的照片制作 12 张宠物日常表情。保留耳朵形状和额头花纹，包含等喂饭、听到动静、困得睁不开眼、得意、委屈和告别等场景。这次只要表情图。
+
+默认交付配套横幅、图标和封面。只需要表情或想省略某一项时，可以直接在需求里写明。要在画面中加字时，给出对应表情的准确短文案，例如「收到」或「先溜了」。
+
+## 从需求到交付：Skill 怎么工作
+
+制作从一张清晰的角色参考图开始。未指定主题时，Skill 从参考图提炼主题。未指定张数时，按 4 张试做。交付范围随用户的明确要求调整。
+
+![微信表情包制作流程分为需求确认、角色与内容规划、生成与导出、复核与交付。流程图展示补参考图、默认试做、按需加字和配套素材，以及画面或规格有问题时的返工分支。](docs/sticker-workflow-detailed.png)
+
+[查看流程图大图](docs/sticker-workflow-detailed.png)
+
+1. **提炼角色设定。** 抓住整组不能丢失的辨识点，例如宠物的耳朵和花纹，或人物的发型、服装和配饰。
+2. **先规划表情，再逐张出图。** 给每张分配一个聊天含义和主要动作。「收到」适合明确的点头或手势，「晚安」适合眯眼、打哈欠或挥手告别。
+3. **让配套素材各司其职。** 横幅用场景和角色呈现专辑主题，图标突出缩小后仍能认出的脸部或轮廓，封面选择有代表性的半身像或全身像。
+4. **交付前逐张看成品。** 检查角色是否走样、动作是否容易区分、主体有没有被裁断。带文字的表情再检查错字、遮挡和聊天小尺寸下的可读性。有问题时修正对应的图片。
+
+## 交付内容
+
+所有图片采用静态 **PNG 或 JPG**。表情图、横幅、聊天页图标和专辑封面分别存放，方便挑图和对应上传。
+
+| 成品 | 用途 | 格式 | 尺寸 | 单文件体积 |
+| --- | --- | --- | --- | --- |
+| 静态表情 | 聊天中发送的单张表情 | PNG 优先，也支持 JPG | 240 × 240 | 小于 500 KB |
+| 专辑详情页横幅 | 专辑详情页顶部展示 | 不透明 PNG 或 JPG | 750 × 400 | 小于 500 KB |
+| 聊天页图标 | 下载后显示在表情列表 | PNG | 50 × 50 | 小于 100 KB |
+| 专辑封面 | 专辑列表展示 | 透明 PNG | 240 × 240 | 小于 500 KB |
+
+默认输出目录如下：
 
 ```text
 wechat_stickers/
-  stickers/
-    01_morning_早安.png
-    02_goodnight_晚安.png
-    03_angry_生气.png
-    04_thumbsup_点赞.png
-  banner/
-    banner.jpg
-  icon/
-    icon.png
-  cover/
-    cover.png
-  sources/
-    ...
+├── stickers/
+│   ├── 01_morning_早安.png
+│   ├── 02_received_收到.png
+│   ├── 03_speechless_无语.png
+│   └── 04_goodnight_晚安.png
+├── banner/
+├── icon/
+├── cover/
+└── sources/
 ```
 
-## 依赖
+每张表情按「序号、英文短名、中文含义」命名，序号从 `01` 起连续编排，方便按顺序浏览和定位。需要返工时，保留的原稿放在 `sources/`。
 
-后处理脚本依赖 Python 3 和 Pillow。在仓库根目录运行：
+## 准备向微信表情开放平台投稿
 
-```bash
-pip install -r requirements.txt
-```
+如果计划投稿，可以在制作前查看 [微信表情开放平台](https://sticker.weixin.qq.com/) 的当前上传要求，再确定专辑张数和需要的配套素材。
 
-Agent 环境如果已经内置 Pillow，通常不需要额外安装。
+1. 准备自己有权使用的参考图，并确定专辑名称和简介。
+2. 按上传页面的对应位置准备表情图、详情页横幅、聊天页图标和专辑封面。
+3. 根据实际画面核对每张表情的含义和顺序，上传后预览透明边缘与小尺寸下的文字效果。
 
-## 注意
+项目的导出规格见 [微信静态表情资源规格](references/wechat_specs.md)，投稿时按平台当前页面的要求办理。
 
-- 这个 skill 只支持静态表情，不支持动态表情或动态 GIF 生成。
-- 横幅、图标、封面图默认会生成，除非你明确说不需要。
-- 封面图要求透明背景；横幅要求非透明背景并避免白底。
-- 如果图片生成质量不理想，应重新生成或调整提示词，再做尺寸和大小处理。
+## 许可证
 
-## 打包结构
-
-如果需要打包给 Claude Code、Codex 或其他终端安装，zip 文件中应包含 skill 文件夹本身：
-
-```text
-wechat-sticker-pack/
-  SKILL.md
-  requirements.txt
-  scripts/
-  references/
-  agents/
-```
-
-不要只把 `SKILL.md` 和子目录直接放在 zip 根目录。
-
-## License
-
-本仓库使用 [Apache-2.0](./LICENSE) 协议。
+[Apache-2.0](LICENSE)
