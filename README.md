@@ -18,7 +18,7 @@
 在 Claude Code、Codex 或其他支持安装 skills 的 Agent 里，直接对 Agent 说：
 
 ```text
-帮我安装这个 skill：https://github.com/shyGuide/shy-skills/tree/main/wechat-sticker-pack
+帮我安装这个 skill：https://github.com/shyGuide/wechat-sticker-pack
 ```
 
 安装后可以这样用：
@@ -119,10 +119,10 @@ wechat_stickers/
 
 ## 依赖
 
-后处理脚本依赖 Python 3 和 Pillow：
+后处理脚本依赖 Python 3 和 Pillow。在仓库根目录运行：
 
 ```bash
-pip install -r wechat-sticker-pack/requirements.txt
+pip install -r requirements.txt
 ```
 
 Agent 环境如果已经内置 Pillow，通常不需要额外安装。
